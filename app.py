@@ -57,17 +57,36 @@ def feature_what_if():
         print("You are a non-smoker with a healthy BMI - keep it up!")
 
 
+# Feature C: monthly budget plan
+def feature_monthly_budget():
+    person = ask_user()
+    yearly = predict(person)
+    monthly = yearly / 12
+    income = float(input("Your monthly income ($): "))
+    share = monthly / income * 100
+    print(f"\nPredicted yearly cost: ${yearly:,.0f}")
+    print(f"Monthly amount to set aside: ${monthly:,.0f}")
+    print(f"That is {share:.1f}% of your monthly income.")
+    if share > 10:
+        print("Warning: insurance takes more than 10% of your income. Consider ways to lower it (see option 2).")
+    else:
+        print("Your insurance cost is within a manageable range (10% of income or less).")
+
+
 def main():
     while True:
         print("\n=== Insurance Cost Helper ===")
         print("1. Predict my yearly insurance cost")
         print("2. See how much I could save with healthier habits")
+        print("3. Plan my monthly insurance budget")
         print("0. Exit")
         choice = input("Choose: ").strip()
         if choice == "1":
             feature_yearly_cost()
         elif choice == "2":
             feature_what_if()
+        elif choice == "3":
+            feature_monthly_budget()
         elif choice == "0":
             print("Goodbye!")
             break
