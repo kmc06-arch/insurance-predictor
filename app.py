@@ -32,14 +32,42 @@ def feature_yearly_cost():
     print(f"That is ${abs(diff):,.0f} {word} the average (${AVERAGE_CHARGE:,}).")
 
 
+# Feature B: "what if" savings from healthier habits
+def feature_what_if():
+    person = ask_user()
+    current = predict(person)
+    print(f"\nYour current predicted cost: ${current:,.0f}")
+
+    if person.loc[0, "smoker"] == "yes":
+        quit_smoking = person.copy()
+        quit_smoking.loc[0, "smoker"] = "no"
+        saving = current - predict(quit_smoking)
+        print(f"If you quit smoking: you could save about ${saving:,.0f} per year.")
+
+    if person.loc[0, "bmi"] > 25:
+        healthy_bmi = person.copy()
+        healthy_bmi.loc[0, "bmi"] = 24.9
+        saving = current - predict(healthy_bmi)
+        if saving > 0:
+            print(f"If you reached a healthy BMI (24.9): you could save about ${saving:,.0f} per year.")
+        else:
+            print("Lowering your BMI to 24.9 would not noticeably change your predicted cost.")
+
+    if person.loc[0, "smoker"] == "no" and person.loc[0, "bmi"] <= 25:
+        print("You are a non-smoker with a healthy BMI - keep it up!")
+
+
 def main():
     while True:
         print("\n=== Insurance Cost Helper ===")
         print("1. Predict my yearly insurance cost")
+        print("2. See how much I could save with healthier habits")
         print("0. Exit")
         choice = input("Choose: ").strip()
         if choice == "1":
             feature_yearly_cost()
+        elif choice == "2":
+            feature_what_if()
         elif choice == "0":
             print("Goodbye!")
             break
